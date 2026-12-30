@@ -35,10 +35,10 @@ A Model Context Protocol (MCP) server that connects Claude to the XERT API, prov
 
    > **Important:** since Xert API 1.7 the public client `xert_public` (used by `npm run setup-auth`)
    > returns **fixed demo data** for activities and workouts (see the
-   > [Xert API docs](https://www.xertonline.com/API.html)). `training_info` still works, which can hide the problem.
+   > [Xert API docs](https://www.xertonline.com/API.html)).
 
-   In Xert go to **Account Settings → Developer**, copy your **Client Key** (`xk_…`) and generate a
-   **Client Secret** (`xs_…`, shown only once). Then add them to `.env`:
+   In Xert go to [**Integrations → My App**](https://www.xertonline.com/integrations/myapp), copy your
+   **Client Key** (`xk_…`) and generate a **Client Secret** (`xs_…`, shown only once). Then add them to `.env`:
    ```bash
    XERT_CLIENT_ID=xk_...
    XERT_CLIENT_SECRET=xs_...
@@ -87,7 +87,7 @@ docker build -t xert-mcp .
 
 #### 2. Get your XERT client credentials
 
-In Xert go to **Account Settings → Developer** and copy your Client Key (`xk_…`) and Client Secret (`xs_…`).
+In Xert go to [**Integrations → My App**](https://www.xertonline.com/integrations/myapp), copy your Client Key (`xk_…`) and generate a Client Secret (`xs_…`, shown only once).
 
 #### 3. Configure Claude Desktop
 
@@ -166,7 +166,7 @@ npm start
 - Tokens are requested with the `client_credentials` grant and kept in memory
 - A new token is requested 1 hour before expiry and on any 401 response
 - `xert-tokens.json` and `XERT_ACCESS_TOKEN` / `XERT_REFRESH_TOKEN` are ignored
-- Invalid key/secret → `invalid_client` error; regenerate the secret in Xert (Account Settings → Developer)
+- Invalid key/secret → `invalid_client` error; regenerate the secret in Xert ([Integrations → My App](https://www.xertonline.com/integrations/myapp))
 
 **Legacy mode** (`xert_public`, returns demo data for activities/workouts since API 1.7):
 
@@ -176,7 +176,7 @@ npm start
 - On 401 errors, tokens are refreshed automatically
 - New tokens are persisted to survive server restarts
 
-If authentication fails completely, run `npm run setup-auth` again.
+If authentication fails completely, set `XERT_CLIENT_ID` and `XERT_CLIENT_SECRET` (Xert: [Integrations → My App](https://www.xertonline.com/integrations/myapp)). For demo data only, run `npm run setup-auth` again.
 
 ### MCP Funnel / Environment Variables
 

@@ -20,6 +20,12 @@ const XERT_BASE_URL = 'https://www.xertonline.com';
 const XERT_TOKEN_URL = `${XERT_BASE_URL}/oauth/token`;
 const XERT_PUBLIC_CLIENT = { username: 'xert_public', password: 'xert_public' };
 
+// Real data needs the user's own client credentials, setup-auth leads to demo data only
+const LOGIN_DIRECTIONS =
+  'Set both XERT_CLIENT_ID and XERT_CLIENT_SECRET ' +
+  '(Xert: Integrations -> My App, https://www.xertonline.com/integrations/myapp). ' +
+  'For demo data only: npm run setup-auth';
+
 interface StoredTokens {
   accessToken: string;
   refreshToken: string;
@@ -272,7 +278,7 @@ function updateTokens(newAccessToken: string, newRefreshToken: string): void {
 
 async function refreshAccessToken(): Promise<void> {
   if (!refreshToken) {
-    throw new Error('No refresh token available. Please run: npm run setup-auth');
+    throw new Error(`No Xert login found. ${LOGIN_DIRECTIONS}`);
   }
 
   console.error('[XERT] Refreshing access token...');
@@ -293,7 +299,7 @@ async function refreshAccessToken(): Promise<void> {
     console.error('[XERT] Token refreshed successfully');
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
-      throw new Error('Refresh token expired. Please run: npm run setup-auth');
+      throw new Error(`Refresh token expired. ${LOGIN_DIRECTIONS}`);
     }
     throw error;
   }
@@ -302,8 +308,9 @@ async function refreshAccessToken(): Promise<void> {
 // Client-credentials mode (Xert API 1.7+)
 // Since API 1.7 the public client "xert_public" returns FIXED DEMO DATA for
 // activities and workouts. Personal access requires your own Client Key/Secret
-// (Xert -> Account Settings -> Developer). Set XERT_CLIENT_ID (xk_...) and
-// XERT_CLIENT_SECRET (xs_...) in .env or in the MCP "env" config.
+// (Xert: Integrations -> My App, https://www.xertonline.com/integrations/myapp).
+// Set XERT_CLIENT_ID (xk_...) and XERT_CLIENT_SECRET (xs_...) in .env or in the
+// MCP "env" config.
 
 let ccTokenExpiresAt = 0; // epoch ms
 
@@ -332,7 +339,7 @@ async function fetchClientCredentialsToken(): Promise<void> {
     console.error('[XERT] Obtained token via client_credentials');
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
-      throw new Error('Invalid Xert client key/secret (invalid_client). Regenerate in Xert Account Settings -> Developer.');
+      throw new Error('Invalid Xert client key/secret (invalid_client). Regenerate the secret in Xert: Integrations -> My App, https://www.xertonline.com/integrations/myapp');
     }
     throw error;
   }
