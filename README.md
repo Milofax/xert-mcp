@@ -180,7 +180,7 @@ If authentication fails completely, set `XERT_CLIENT_ID` and `XERT_CLIENT_SECRET
 
 ### MCP Funnel / Environment Variables
 
-When using mcp-funnel or similar tools, tokens from `xert-tokens.json` take priority over environment variables. This ensures refreshed tokens are used even when env vars contain outdated values.
+When using mcp-funnel or similar tools, tokens from `xert-tokens.json` take priority over `XERT_ACCESS_TOKEN` / `XERT_REFRESH_TOKEN` (client credentials win over both). This ensures refreshed tokens are used even when env vars contain outdated values.
 
 ## License
 
