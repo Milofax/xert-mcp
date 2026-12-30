@@ -1,6 +1,6 @@
 {
   "name": "xert-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Model Context Protocol (MCP) server for XERT API - access fitness signature, training load, workouts and activities",
   "type": "module",
   "main": "dist/server.js",

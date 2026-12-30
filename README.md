@@ -190,3 +190,10 @@ MIT
 
 - [XERT](https://www.xertonline.com/) - Advanced cycling analytics
 - [Model Context Protocol](https://modelcontextprotocol.io/) - AI integration standard
+
+## Contributors
+
+- [@TheNightAngel17](https://github.com/TheNightAngel17) - `.env` loading order and the build on Windows ([#8](https://github.com/Milofax/xert-mcp/pull/8))
+- [@se6ul6a](https://github.com/se6ul6a) - login with your own Xert client key and secret ([#9](https://github.com/Milofax/xert-mcp/pull/9))
+
+All changes are listed in the [changelog](CHANGELOG.md).
