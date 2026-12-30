@@ -339,7 +339,7 @@ async function fetchClientCredentialsToken(): Promise<void> {
     console.error('[XERT] Obtained token via client_credentials');
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
-      throw new Error('Invalid Xert client key/secret (invalid_client). Regenerate the secret in Xert: Integrations -> My App, https://www.xertonline.com/integrations/myapp');
+      throw new Error('Invalid Xert client key/secret (invalid_client). Check XERT_CLIENT_ID and XERT_CLIENT_SECRET; if the secret is lost, generate a new one in Xert: Integrations -> My App, https://www.xertonline.com/integrations/myapp');
     }
     throw error;
   }

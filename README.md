@@ -166,7 +166,7 @@ npm start
 - Tokens are requested with the `client_credentials` grant and kept in memory
 - A new token is requested 1 hour before expiry and on any 401 response
 - `xert-tokens.json` and `XERT_ACCESS_TOKEN` / `XERT_REFRESH_TOKEN` are ignored
-- Invalid key/secret → `invalid_client` error; regenerate the secret in Xert ([Integrations → My App](https://www.xertonline.com/integrations/myapp))
+- Invalid key/secret → `invalid_client` error; check both values first. If the secret is lost, generate a new one in Xert ([Integrations → My App](https://www.xertonline.com/integrations/myapp)), which stops the old one everywhere
 
 **Legacy mode** (`xert_public`, returns demo data for activities/workouts since API 1.7):
 
@@ -176,7 +176,7 @@ npm start
 - On 401 errors, tokens are refreshed automatically
 - New tokens are persisted to survive server restarts
 
-If authentication fails completely, set `XERT_CLIENT_ID` and `XERT_CLIENT_SECRET` (Xert: [Integrations → My App](https://www.xertonline.com/integrations/myapp)). For demo data only, run `npm run setup-auth` again.
+If authentication fails completely, set `XERT_CLIENT_ID` and `XERT_CLIENT_SECRET` (Xert: [Integrations → My App](https://www.xertonline.com/integrations/myapp)). For demo data only, delete `xert-tokens.json` and run `npm run setup-auth` again.
 
 ### MCP Funnel / Environment Variables
 
