@@ -1,6 +1,6 @@
 {
   "name": "xert-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Model Context Protocol (MCP) server for XERT API - access fitness signature, training load, workouts and activities",
   "type": "module",
   "main": "dist/server.js",
@@ -22,10 +22,10 @@
   "author": "Milofax",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.8.0",
-    "axios": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "axios": "^1.23.0",
     "dotenv": "^16.4.0",
-    "zod": "^3.23.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

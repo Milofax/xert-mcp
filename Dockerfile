@@ -1,5 +1,5 @@
 # Build stage
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY tsconfig.json ./
 RUN npm run build
 
 # Release stage
-FROM node:18-alpine AS release
+FROM node:24-alpine AS release
 
 WORKDIR /app
 
