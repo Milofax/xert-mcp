@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 - 2026-12-30
+## 1.1.0 - 2026-12-31
 
 Since Xert API 1.7 (19 October 2026) the shared login `xert_public`, which `npm run setup-auth` uses, returns only fixed demo data. To get your own data again, create a client key and secret in Xert ([Integrations → My App](https://www.xertonline.com/integrations/myapp)) and set `XERT_CLIENT_ID` and `XERT_CLIENT_SECRET`; see the README.
 
